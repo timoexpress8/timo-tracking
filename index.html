@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تتبع شحنتك - Timo Express</title>
+<meta name="theme-color" content="#f7941d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
   :root { --orange:#f7941d; --orange-dark:#d97c06; --black:#111; --ink:#1c1c1c; --muted:#6b6b6b; --line:#f0e2d2; }
   * { box-sizing: border-box; font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif; }
@@ -128,5 +132,6 @@ async function track() {
 $("go").addEventListener("click", track);
 $("phone").addEventListener("keydown", e => { if (e.key === "Enter") track(); });
 </script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(()=>{});}</script>
 </body>
 </html>
