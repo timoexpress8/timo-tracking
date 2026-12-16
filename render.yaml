@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: timo-tracking
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: python3 server.py
+    envVars:
+      - key: BOSTA_API_KEY
+        sync: false
