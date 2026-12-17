@@ -51,5 +51,5 @@ class handler(BaseHTTPRequestHandler):
         except Exception:
             return self.send_json(502,{"error":"خدمة التتبع غير متاحة حاليًا، حاول بعد قليل"})
         deliveries=((result.get("data") or {}).get("deliveries") or [])
-        deliveries=sorted(deliveries,key=lambda d:d.get("updatedAt") or "",reverse=True)[:10]
+        deliveries=sorted(deliveries,key=lambda d:(_ts(d.get("createdAt")) or _ts(d.get("updatedAt"))).timestamp() if (_ts(d.get("createdAt")) or _ts(d.get("updatedAt"))) else 0,reverse=True)[:10]
         self.send_json(200,{"shipments":[clean(d) for d in deliveries]})
