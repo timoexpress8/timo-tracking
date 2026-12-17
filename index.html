@@ -60,32 +60,49 @@
     button { width:100%; }
     .brand h1 { font-size:24px; }
   }
-  /* Christmas touch */
-  .garland { display:flex; justify-content:space-between; padding:0 10px; max-width:640px; margin:0 auto; }
-  .garland i { width:9px; height:9px; border-radius:50%; margin-top:5px; animation:twinkle 1.6s ease-in-out infinite alternate; }
-  .garland i:nth-child(4n+1) { background:#e63946; box-shadow:0 0 8px #e63946; }
-  .garland i:nth-child(4n+2) { background:var(--orange); box-shadow:0 0 8px var(--orange); animation-delay:.4s; }
-  .garland i:nth-child(4n+3) { background:#2a9d5c; box-shadow:0 0 8px #2a9d5c; animation-delay:.8s; }
-  .garland i:nth-child(4n) { background:#f4c542; box-shadow:0 0 8px #f4c542; animation-delay:1.2s; }
-  @keyframes twinkle { from { opacity:.35; } to { opacity:1; } }
-  .xmas-greet { display:inline-block; margin-top:14px; padding:8px 18px; border-radius:999px; background:#111; color:#fff; font-weight:800; font-size:16px; }
-  .xmas-greet span { color:var(--orange); }
-  .snow { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:5; }
-  .snow i { position:absolute; top:-12px; color:#bcd7ea; font-style:normal; animation:fall linear infinite; will-change:transform; }
-  @keyframes fall { to { transform:translateY(105vh) rotate(300deg); } }
-  @media (prefers-reduced-motion: reduce) { .snow { display:none; } .garland i { animation:none; } }
+  /* Christmas trees */
+  .wrap, .topbar { position:relative; z-index:1; }
+  .xmas-tree { position:fixed; bottom:0; width:190px; height:340px; pointer-events:none; z-index:0; opacity:.95; }
+  .xmas-tree.left { left:6px; }
+  .xmas-tree.right { right:6px; }
+  .xmas-tree .star { position:absolute; top:0; left:50%; transform:translateX(-50%); font-size:34px; color:#f4c542; text-shadow:0 0 12px rgba(244,197,66,.8); line-height:1; }
+  .xmas-tree .tier { position:absolute; left:50%; transform:translateX(-50%); background:linear-gradient(180deg,#2a9d5c,#14663a); clip-path:polygon(50% 0,100% 100%,0 100%); border-radius:6px; }
+  .xmas-tree .t1 { top:30px; width:96px; height:105px; }
+  .xmas-tree .t2 { top:105px; width:140px; height:125px; }
+  .xmas-tree .t3 { top:190px; width:190px; height:125px; }
+  .xmas-tree .trunk { position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:34px; height:42px; background:#7a4a21; border-radius:4px; }
+  .xmas-tree .ball { position:absolute; width:13px; height:13px; border-radius:50%; box-shadow:0 0 7px currentColor; }
+  .xmas-tree .b1 { top:92px; left:82px; background:#e63946; color:#e63946; }
+  .xmas-tree .b2 { top:145px; left:52px; background:#f7941d; color:#f7941d; }
+  .xmas-tree .b3 { top:160px; left:122px; background:#f4c542; color:#f4c542; }
+  .xmas-tree .b4 { top:228px; left:38px; background:#f4c542; color:#f4c542; }
+  .xmas-tree .b5 { top:245px; left:94px; background:#e63946; color:#e63946; }
+  .xmas-tree .b6 { top:262px; left:142px; background:#f7941d; color:#f7941d; }
+  @media (max-width:900px) {
+    .xmas-tree { width:110px; height:210px; opacity:.55; }
+    .xmas-tree.left { left:-38px; }
+    .xmas-tree.right { right:-38px; }
+    .xmas-tree .star { font-size:22px; }
+    .xmas-tree .t1 { top:18px; width:58px; height:64px; }
+    .xmas-tree .t2 { top:64px; width:84px; height:76px; }
+    .xmas-tree .t3 { top:116px; width:110px; height:76px; }
+    .xmas-tree .trunk { width:20px; height:26px; }
+    .xmas-tree .ball { width:8px; height:8px; }
+    .xmas-tree .b1 { top:56px; left:48px; } .xmas-tree .b2 { top:90px; left:30px; }
+    .xmas-tree .b3 { top:98px; left:70px; } .xmas-tree .b4 { top:140px; left:22px; }
+    .xmas-tree .b5 { top:150px; left:54px; } .xmas-tree .b6 { top:160px; left:82px; }
+  }
 </style>
 </head>
 <body>
 <div class="topbar">🚚 توصيل سريع وآمن <span>لجميع المحافظات</span></div>
-<div class="snow" aria-hidden="true"><i style="left:3%;font-size:14px;animation-duration:13s;animation-delay:-0s">❄</i><i style="left:9%;font-size:10px;animation-duration:17s;animation-delay:-4s">❄</i><i style="left:15%;font-size:16px;animation-duration:12s;animation-delay:-7s">❄</i><i style="left:21%;font-size:11px;animation-duration:15s;animation-delay:-2s">❄</i><i style="left:27%;font-size:13px;animation-duration:18s;animation-delay:-9s">❄</i><i style="left:33%;font-size:10px;animation-duration:12s;animation-delay:-5s">❄</i><i style="left:39%;font-size:15px;animation-duration:16s;animation-delay:-1s">❄</i><i style="left:45%;font-size:11px;animation-duration:13s;animation-delay:-8s">❄</i><i style="left:51%;font-size:14px;animation-duration:17s;animation-delay:-3s">❄</i><i style="left:57%;font-size:10px;animation-duration:12s;animation-delay:-6s">❄</i><i style="left:63%;font-size:16px;animation-duration:15s;animation-delay:-10s">❄</i><i style="left:69%;font-size:11px;animation-duration:18s;animation-delay:-0s">❄</i><i style="left:75%;font-size:13px;animation-duration:13s;animation-delay:-5s">❄</i><i style="left:81%;font-size:10px;animation-duration:16s;animation-delay:-8s">❄</i><i style="left:87%;font-size:15px;animation-duration:12s;animation-delay:-2s">❄</i><i style="left:93%;font-size:11px;animation-duration:15s;animation-delay:-7s">❄</i><i style="left:97%;font-size:13px;animation-duration:17s;animation-delay:-4s">❄</i></div>
-<div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="xmas-tree left" aria-hidden="true"><div class="star">★</div><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div><div class="trunk"></div><i class="ball b1"></i><i class="ball b2"></i><i class="ball b3"></i><i class="ball b4"></i><i class="ball b5"></i><i class="ball b6"></i></div>
+<div class="xmas-tree right" aria-hidden="true"><div class="star">★</div><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div><div class="trunk"></div><i class="ball b1"></i><i class="ball b2"></i><i class="ball b3"></i><i class="ball b4"></i><i class="ball b5"></i><i class="ball b6"></i></div>
 <div class="wrap">
   <div class="brand">
     <img src="logo.jpg" alt="Timo Express">
     <h1>تتبع شحنتك <span>لحظة بلحظة</span></h1>
     <p>مع Timo Express شحنتك في أيد أمينة، من أول ما تخرج لحد ما توصلك لباب البيت.</p>
-    <div class="xmas-greet">🎄 كل سنة وأنتم طيبين <span>⭐</span> من Timo Express 🎅</div>
   </div>
   <div class="features">
     <div class="feature"><div class="ico">⚡</div><div class="t">سرعة في التوصيل</div><div class="d">طلبك يوصلك في أسرع وقت</div></div>
